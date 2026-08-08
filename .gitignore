@@ -16,6 +16,17 @@ target
 *.appinstaller
 *.pdb
 *.local
+.env*
+!.env.example
+
+# Local aa-matome-studio project data
+*.sqlite3
+*.sqlite
+*.db
+/raw/
+/site/
+/exports/
+/previews/
 
 # Temporary files
 *.tmp

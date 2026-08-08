@@ -1,6 +1,10 @@
 # aa-matome-studio
 
-新規デスクトップアプリの開発スケルトンです。旧 `aa-matome-tools` は仕様参照用のレガシー成果物として扱い、このアプリの実行時依存にはしません。
+掲示板HTMLの取得・SQLite取り込み・スレッド整理・エピソード編集・静的サイト生成を一つにまとめたローカルデスクトップアプリです。旧 `aa-matome-tools` は移行元として読み取れますが、Pythonコードへの実行時依存はありません。
+
+```text
+Raw HTML = 原本 / SQLite = 編集状態 / JSON = Import・Export / HTML = Build Artifact
+```
 
 ## Technology
 
@@ -48,12 +52,22 @@ src-tauri/src/
 └── commands/
 ```
 
-Frontend の責務別ディレクトリは、機能追加時に必要なファイルから作成します。Rust 側には SQLite 接続の最小スモークテストだけを用意しており、業務スキーマはまだ定義していません。
+プロジェクトは任意のフォルダーに作成され、`aa-matome.sqlite3`、`raw/objects/`、`site/`、`exports/` を持ちます。SQLiteはversioned migrationで更新され、接続ごとにforeign keys・WAL・busy timeout等を設定します。
+
+## Features
+
+- Project作成・再open・site title・recent project
+- Index URL preview、filter付きdownload、SHA-256 CAS、Rust HTML parser/ingest
+- Thread filter/reorder、投稿のページング・virtualize・substring検索
+- Episode CRUD、range materialize、投稿追加・削除・reorder・include/header・一括操作
+- 旧project scan、JSON directory明示選択、DB/JSON/raw移行レポート
+- atomic static site build、preview、default browserでopen
 
 ## Validation
 
 ```powershell
 npm run lint
+npm run test
 npm run build
 
 Push-Location src-tauri
@@ -69,6 +83,15 @@ Pop-Location
 npm run tauri build
 ```
 
-## Scope of this wave
+実データ移行smoke testは、旧projectを変更せず一時projectへ取り込みます。
 
-この Wave では開発環境、プロジェクトスケルトン、品質管理基盤、SQLite の接続確認だけを対象とします。ダウンロード、HTML parser、import/export、エピソード編集、サイト生成、本格的な UI や業務 DB schema は次の Wave 以降で実装します。
+```powershell
+$env:AA_LEGACY_PROJECT = "D:\path\to\legacy-project"
+Push-Location src-tauri
+cargo test --test real_legacy_smoke -- --ignored --nocapture
+Pop-Location
+```
+
+## License
+
+MIT License。詳細は [LICENSE](LICENSE) を参照してください。
