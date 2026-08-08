@@ -91,3 +91,7 @@ Push-Location src-tauri
 cargo test --test real_legacy_smoke -- --ignored --nocapture
 Pop-Location
 ```
+
+## License
+
+MIT License。詳細は [LICENSE](LICENSE) を参照してください。

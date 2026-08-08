@@ -2,6 +2,12 @@
   "name": "aa-matome-studio",
   "private": true,
   "version": "0.1.0",
+  "description": "掲示板HTMLの取得・編集と静的まとめサイト生成を行うローカルデスクトップアプリ",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weito-crowry/aa-matome-studio.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

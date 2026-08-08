@@ -19,7 +19,7 @@ use crate::domain::{AppError, AppResult, SourceDocumentSummary, SourceIndex};
 use crate::infrastructure::{parser, sqlite};
 
 pub const DEFAULT_USER_AGENT: &str = concat!(
-    "aa-matome-studio/0.1 (+https://github.com/openai/aa-matome-studio; ",
+    "aa-matome-studio/0.1 (+https://github.com/weito-crowry/aa-matome-studio; ",
     "respectful archival downloader)"
 );
 const MAX_HTML_BYTES: usize = 32 * 1024 * 1024;
