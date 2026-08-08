@@ -1,0 +1,92 @@
+:root {
+  font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+  font-size: 16px;
+  color: #1c2434;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18vh 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: #5269a2;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: -0.04em;
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 1.25rem 0 2rem;
+  color: #58667f;
+  line-height: 1.8;
+}
+
+.status-card {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  width: min(100%, 30rem);
+  padding: 1rem 1.2rem;
+  border: 1px solid #dce4f2;
+  border-radius: 0.8rem;
+  background: #ffffff;
+  box-shadow: 0 0.8rem 2rem rgb(41 65 112 / 8%);
+}
+
+.status-card strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.status-card p {
+  margin: 0;
+  color: #6b7890;
+  font-size: 0.9rem;
+}
+
+.status-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #3fbf88;
+  box-shadow: 0 0 0 0.3rem rgb(63 191 136 / 15%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #edf2fb;
+    background: #172033;
+  }
+
+  .lead,
+  .status-card p {
+    color: #aebbd2;
+  }
+
+  .status-card {
+    border-color: #2b3a57;
+    background: #202c43;
+  }
+}
