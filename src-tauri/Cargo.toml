@@ -36,7 +36,7 @@ reqwest = { version = "0.12", features = ["rustls-tls", "charset"], default-feat
 scraper = "0.23"
 encoding_rs = "0.8"
 chardetng = "0.1"
-sha2 = "0.10"
+sha2 = "0.11"
 hex = "0.4"
 tokio = { version = "1", features = ["time"] }
 
